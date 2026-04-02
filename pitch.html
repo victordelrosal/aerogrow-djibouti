@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AeroGrow Djibouti — Investor Pitch</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep-blue: #0f2b3c;
+  --navy: #1a3a5c;
+  --ocean: #2563eb;
+  --green: #10b981;
+  --green-light: #d1fae5;
+  --amber: #f59e0b;
+  --sand: #faf7f2;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+}
+
+html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--gray-900);
+  background: var(--gray-900);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---- SLIDE SYSTEM ---- */
+.slide {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.slide-inner {
+  width: 100%;
+  max-width: 1200px;
+  padding: 60px 48px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Slide backgrounds */
+.bg-dark { background: var(--deep-blue); color: var(--white); }
+.bg-navy { background: var(--navy); color: var(--white); }
+.bg-white { background: var(--white); color: var(--gray-900); }
+.bg-sand { background: var(--sand); color: var(--gray-900); }
+.bg-green { background: #065f46; color: var(--white); }
+.bg-black { background: var(--gray-900); color: var(--white); }
+
+/* Full-bleed image slides */
+.slide-image-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.slide-image-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- TYPOGRAPHY ---- */
+.mega {
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.slide-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.slide-subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 300;
+  line-height: 1.6;
+  opacity: 0.7;
+  max-width: 600px;
+}
+
+.slide-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 16px;
+}
+
+.accent { color: var(--green); }
+.accent-amber { color: var(--amber); }
+
+/* ---- PROGRESSIVE REVEAL ---- */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item:nth-child(2) { transition-delay: 0.15s; }
+.reveal-item:nth-child(3) { transition-delay: 0.3s; }
+.reveal-item:nth-child(4) { transition-delay: 0.45s; }
+.reveal-item:nth-child(5) { transition-delay: 0.6s; }
+.reveal-item:nth-child(6) { transition-delay: 0.75s; }
+.reveal-item:nth-child(7) { transition-delay: 0.9s; }
+.reveal-item:nth-child(8) { transition-delay: 1.05s; }
+
+/* ---- DATA VIZ (CSS) ---- */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  height: 300px;
+  margin-top: 40px;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  max-width: 80px;
+  border-radius: 8px 8px 0 0;
+  transition: height 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 0;
+  position: relative;
+}
+
+.bar.animate { /* heights set inline */ }
+
+.bar-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.bar-value {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Donut chart */
+.donut-container {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: 40px;
+}
+
+.donut {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.donut-center .num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.donut-center .label {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* ---- METRIC CARDS ---- */
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.metric-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 36px;
+  text-align: center;
+}
+
+.metric-card .num {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.metric-card .unit {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.metric-card p {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  opacity: 0.5;
+  line-height: 1.5;
+}
+
+/* White metric cards */
+.metric-card-light {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 36px;
+  text-align: center;
+}
+
+.metric-card-light .num {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.metric-card-light .num span { color: var(--green); }
+
+.metric-card-light .unit {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 4px;
+  color: var(--gray-600);
+}
+
+.metric-card-light p {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  line-height: 1.5;
+}
+
+/* ---- TWO-COL LAYOUT ---- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* ---- TIMELINE ---- */
+.timeline {
+  margin-top: 48px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255,255,255,0.15);
+}
+
+.timeline-item {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.timeline-content h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.timeline-content p {
+  font-size: 0.9rem;
+  opacity: 0.6;
+  line-height: 1.6;
+}
+
+/* ---- ASK BREAKDOWN ---- */
+.ask-bars {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ask-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ask-bar-label {
+  width: 180px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ask-bar-track {
+  flex: 1;
+  height: 36px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ask-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 0;
+}
+
+/* ---- LESSONS ---- */
+.lessons-grid {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lesson {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 24px 28px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  border-left: 3px solid var(--green);
+}
+
+.lesson-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--green);
+  flex-shrink: 0;
+  width: 36px;
+}
+
+.lesson p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* ---- SLIDE NAV ---- */
+.slide-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+
+.slide-nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+}
+
+.slide-nav-dot.active {
+  background: var(--green);
+  transform: scale(1.4);
+}
+
+/* ---- LOGO STRIP ---- */
+.logo-strip {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.logo-item {
+  font-size: 1.1rem;
+  font-weight: 700;
+  opacity: 0.4;
+  letter-spacing: 0.02em;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .slide-inner { padding: 40px 24px; }
+  .metric-row { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; gap: 32px; }
+  .bar-chart { height: 200px; gap: 12px; }
+  .donut-container { flex-direction: column; }
+  .ask-bar-label { width: 100px; font-size: 0.8rem; }
+  .slide-nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="slide-nav" id="slideNav"></nav>
+
+<!-- SLIDE 1: TITLE -->
+<section class="slide bg-dark" data-slide="0">
+  <div class="slide-image-bg" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1920&q=80')"></div>
+  <div class="slide-image-overlay" style="background:linear-gradient(135deg, rgba(15,43,60,0.93) 0%, rgba(15,43,60,0.6) 100%)"></div>
+  <div class="slide-inner" style="text-align:center;">
+    <div class="reveal-item slide-label" style="opacity:0.5;">Seed Round — $2.4M</div>
+    <h1 class="reveal-item hero-title">Fresh food where<br><span class="accent">rain never falls</span></h1>
+    <p class="reveal-item slide-subtitle" style="margin:24px auto 0;max-width:550px;">Solar-powered aeroponic micro-farms for Djibouti's food-insecure interior.</p>
+    <p class="reveal-item" style="margin-top:48px;font-size:0.85rem;opacity:0.4;">AEROGROW DJIBOUTI S.A. — APRIL 2026</p>
+  </div>
+</section>
+
+<!-- SLIDE 2: THE PROBLEM — BIG NUMBER -->
+<section class="slide bg-white" data-slide="1">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="reveal-item slide-label" style="color:var(--gray-400);">The Problem</div>
+    <div class="reveal-item mega" style="color:var(--navy);">194,000</div>
+    <p class="reveal-item slide-subtitle" style="margin:20px auto 0;color:var(--gray-600);max-width:500px;">people in Djibouti face severe acute food insecurity. 90% of all food is imported through a single port.</p>
+    <div class="metric-row reveal-item" style="margin-top:60px;">
+      <div class="metric-card-light">
+        <div class="num">0.1<span>%</span></div>
+        <div class="unit">Arable Land</div>
+        <p>Virtually zero capacity for conventional farming</p>
+      </div>
+      <div class="metric-card-light">
+        <div class="num"><span>&lt;</span>200<span>mm</span></div>
+        <div class="unit">Annual Rainfall</div>
+        <p>One of the driest countries on earth</p>
+      </div>
+      <div class="metric-card-light">
+        <div class="num">44<span>K</span></div>
+        <div class="unit">In Emergency (IPC 4)</div>
+        <p>Immediate, life-threatening food insecurity</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: INSIGHT -->
+<section class="slide bg-dark" data-slide="2">
+  <div class="slide-image-bg" style="background-image:url('https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=1920&q=80')"></div>
+  <div class="slide-image-overlay" style="background:linear-gradient(to right, rgba(15,43,60,0.92) 0%, rgba(15,43,60,0.5) 100%)"></div>
+  <div class="slide-inner" style="max-width:700px;">
+    <div class="reveal-item slide-label">The Insight</div>
+    <h2 class="reveal-item slide-title" style="font-weight:300;font-style:italic;line-height:1.35;">"If you place food in the desert, <span class="accent" style="font-weight:700;font-style:normal;">people will come.</span> Not once. Permanently."</h2>
+    <p class="reveal-item" style="margin-top:32px;font-size:1rem;opacity:0.5;max-width:500px;">Scattered communities need anchor points. Each GrowPod becomes a nutritional magnet that stabilises settlements, creates jobs, and transforms barren land into productive space.</p>
+  </div>
+</section>
+
+<!-- SLIDE 4: THE SOLUTION -->
+<section class="slide bg-sand" data-slide="3">
+  <div class="slide-inner">
+    <div class="two-col">
+      <div>
+        <div class="reveal-item slide-label" style="color:var(--gray-400);">The Solution</div>
+        <h2 class="reveal-item slide-title">The GrowPod</h2>
+        <p class="reveal-item slide-subtitle" style="color:var(--gray-600);margin-top:16px;">A modified shipping container that grows 128 kg of fresh food per month using solar power and 95% less water.</p>
+        <div style="margin-top:36px;display:flex;flex-direction:column;gap:20px;">
+          <div class="reveal-item" style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.5rem;">☀️</span>
+            <span style="font-weight:600;">5kW solar array with 36hr battery autonomy</span>
+          </div>
+          <div class="reveal-item" style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.5rem;">💧</span>
+            <span style="font-weight:600;">12 litres/day (vs. 300+ for soil farming)</span>
+          </div>
+          <div class="reveal-item" style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.5rem;">🌡️</span>
+            <span style="font-weight:600;">Operates in 55C ambient heat</span>
+          </div>
+          <div class="reveal-item" style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:1.5rem;">📡</span>
+            <span style="font-weight:600;">Satellite-connected IoT telemetry</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-item" style="border-radius:20px;overflow:hidden;aspect-ratio:4/3;">
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80" alt="Aeroponic vertical farm" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: UNIT ECONOMICS -->
+<section class="slide bg-navy" data-slide="4">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="reveal-item slide-label">Unit Economics</div>
+    <h2 class="reveal-item slide-title"><span class="accent">$39,000</span> per pod.<br>250 people fed. Permanently.</h2>
+    <div class="metric-row reveal-item">
+      <div class="metric-card">
+        <div class="num accent">$146</div>
+        <div class="unit">Per Person Per Year</div>
+        <p>Total cost including operations, nutrients, and Pod Keeper wages</p>
+      </div>
+      <div class="metric-card">
+        <div class="num accent">128kg</div>
+        <div class="unit">Monthly Output</div>
+        <p>Moringa, leafy greens, tomatoes, peppers, blueberries</p>
+      </div>
+      <div class="metric-card">
+        <div class="num accent">2.8yr</div>
+        <div class="unit">Payback Period</div>
+        <p>On government contract model; faster with produce revenue</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: REVENUE GROWTH — BAR CHART -->
+<section class="slide bg-white" data-slide="5">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="reveal-item slide-label" style="color:var(--gray-400);">Financial Projections</div>
+    <h2 class="reveal-item slide-title">Revenue to <span style="color:var(--green);">$10.1M</span> by Year 5</h2>
+    <div class="bar-chart" id="revenueChart">
+      <div class="bar-col">
+        <div class="bar" data-height="6%" style="background:var(--navy);">
+          <div class="bar-value" style="color:var(--navy);">$620K</div>
+        </div>
+        <div class="bar-label">Y1</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar" data-height="18%" style="background:var(--navy);">
+          <div class="bar-value" style="color:var(--navy);">$1.8M</div>
+        </div>
+        <div class="bar-label">Y2</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar" data-height="32%" style="background:var(--navy);">
+          <div class="bar-value" style="color:var(--navy);">$3.2M</div>
+        </div>
+        <div class="bar-label">Y3</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar" data-height="64%" style="background:var(--navy);">
+          <div class="bar-value" style="color:var(--navy);">$6.5M</div>
+        </div>
+        <div class="bar-label">Y4</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar" data-height="100%" style="background: linear-gradient(to top, var(--navy), var(--green));">
+          <div class="bar-value" style="color:var(--green);">$10.1M</div>
+        </div>
+        <div class="bar-label">Y5</div>
+      </div>
+    </div>
+    <p class="reveal-item" style="margin-top:32px;font-size:0.95rem;color:var(--gray-400);">150 GrowPods deployed by Year 5 across all five rural regions + licensing to 3 countries</p>
+  </div>
+</section>
+
+<!-- SLIDE 7: REVENUE MIX — DONUT -->
+<section class="slide bg-dark" data-slide="6">
+  <div class="slide-inner">
+    <div class="reveal-item slide-label">Revenue Mix (Year 3)</div>
+    <h2 class="reveal-item slide-title">Five diversified streams</h2>
+    <div class="donut-container reveal-item">
+      <div class="donut" style="background: conic-gradient(var(--green) 0% 40%, #2563eb 40% 60%, var(--amber) 60% 85%, #8b5cf6 85% 93%, #ec4899 93% 100%);">
+        <div class="donut-center">
+          <div class="num" style="color:var(--white);">$3.2M</div>
+          <div class="label" style="color:rgba(255,255,255,0.5);">Year 3 Revenue</div>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div> Government Contracts — 40%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#2563eb;"></div> Donor Grants — 20%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber);"></div> Fresh Produce Sales — 25%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6;"></div> Data Licensing — 8%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ec4899;"></div> Training Fees — 7%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: DEPLOYMENT ROADMAP -->
+<section class="slide bg-sand" data-slide="7">
+  <div class="slide-inner">
+    <div class="two-col">
+      <div>
+        <div class="reveal-item slide-label" style="color:var(--gray-400);">Deployment Roadmap</div>
+        <h2 class="reveal-item slide-title">10 pods to <span style="color:var(--green);">150</span></h2>
+        <div class="timeline" style="margin-top:40px;">
+          <div class="timeline-item reveal-item">
+            <div class="timeline-dot">1</div>
+            <div class="timeline-content">
+              <h4 style="color:var(--gray-900);">Year 1: Prove it works</h4>
+              <p style="color:var(--gray-600);">10 GrowPods in Ali Sabieh and Dikhil. 2,500 beneficiaries. Full telemetry and yield data.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal-item">
+            <div class="timeline-dot">2</div>
+            <div class="timeline-content">
+              <h4 style="color:var(--gray-900);">Year 2-3: Scale nationally</h4>
+              <p style="color:var(--gray-600);">50 GrowPods across all five rural regions. Drone logistics corridor. 15,000 served.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal-item">
+            <div class="timeline-dot">3</div>
+            <div class="timeline-content">
+              <h4 style="color:var(--gray-900);">Year 4-5: Go regional</h4>
+              <p style="color:var(--gray-600);">150 pods. License to Eritrea, Somaliland, Kenya. 45,000 people. Technology platform revenue.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-item" style="border-radius:20px;overflow:hidden;aspect-ratio:3/4;">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80" alt="Team collaboration and planning" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: THE ASK -->
+<section class="slide bg-dark" data-slide="8">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="reveal-item slide-label">The Ask</div>
+    <div class="reveal-item mega accent">$2.4M</div>
+    <p class="reveal-item slide-subtitle" style="margin:16px auto 0;">Seed round to deploy 10 GrowPods and prove the model.</p>
+    <div class="ask-bars reveal-item" style="max-width:700px;margin:48px auto 0;text-align:left;">
+      <div class="ask-bar-row">
+        <div class="ask-bar-label">Team (18mo)</div>
+        <div class="ask-bar-track">
+          <div class="ask-bar-fill" data-width="30%" style="background:var(--green);">$720K</div>
+        </div>
+      </div>
+      <div class="ask-bar-row">
+        <div class="ask-bar-label">10 GrowPods</div>
+        <div class="ask-bar-track">
+          <div class="ask-bar-fill" data-width="19%" style="background:var(--ocean);">$450K</div>
+        </div>
+      </div>
+      <div class="ask-bar-row">
+        <div class="ask-bar-label">Contingency</div>
+        <div class="ask-bar-track">
+          <div class="ask-bar-fill" data-width="16%" style="background:var(--amber);">$390K</div>
+        </div>
+      </div>
+      <div class="ask-bar-row">
+        <div class="ask-bar-label">Logistics</div>
+        <div class="ask-bar-track">
+          <div class="ask-bar-fill" data-width="16%" style="background:#8b5cf6;">$380K</div>
+        </div>
+      </div>
+      <div class="ask-bar-row">
+        <div class="ask-bar-label">IoT Platform</div>
+        <div class="ask-bar-track">
+          <div class="ask-bar-fill" data-width="12%" style="background:#ec4899;">$280K</div>
+        </div>
+      </div>
+      <div class="ask-bar-row">
+        <div class="ask-bar-label">Pod Keepers</div>
+        <div class="ask-bar-track">
+          <div class="ask-bar-fill" data-width="7.5%" style="background:#14b8a6;">$180K</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: COMPETITIVE ADVANTAGE -->
+<section class="slide bg-white" data-slide="9">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="reveal-item slide-label" style="color:var(--gray-400);">Why Us</div>
+    <h2 class="reveal-item slide-title">Built for the <span style="color:var(--green);">last mile</span>, not the first</h2>
+    <div class="metric-row reveal-item" style="grid-template-columns:repeat(2,1fr);max-width:800px;margin:48px auto 0;">
+      <div class="metric-card-light" style="text-align:left;padding:32px;">
+        <div style="font-size:1.5rem;margin-bottom:12px;">🏭</div>
+        <h4 style="font-size:1rem;font-weight:700;margin-bottom:8px;">Urban Vertical Farms</h4>
+        <p style="color:var(--gray-400);font-size:0.9rem;line-height:1.6;">Plenty, AeroFarms: designed for wealthy cities. Grid-dependent. Temperate climate. Wrong market.</p>
+      </div>
+      <div class="metric-card-light" style="text-align:left;padding:32px;border:2px solid var(--green);">
+        <div style="font-size:1.5rem;margin-bottom:12px;">🌱</div>
+        <h4 style="font-size:1rem;font-weight:700;color:var(--green);margin-bottom:8px;">AeroGrow Djibouti</h4>
+        <p style="color:var(--gray-400);font-size:0.9rem;line-height:1.6;">Purpose-built for off-grid, extreme heat, zero infrastructure. The only solution designed for where food is needed most.</p>
+      </div>
+    </div>
+    <div class="logo-strip reveal-item" style="margin-top:60px;">
+      <div class="logo-item" style="color:var(--gray-900);">🇩🇯 Ministry of Agriculture</div>
+      <div class="logo-item" style="color:var(--gray-900);">🌍 USAID</div>
+      <div class="logo-item" style="color:var(--gray-900);">🇫🇷 AFD</div>
+      <div class="logo-item" style="color:var(--gray-900);">🏦 World Bank</div>
+      <div class="logo-item" style="color:var(--gray-900);">🍽️ WFP</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: IMPACT -->
+<section class="slide bg-green" data-slide="10">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="reveal-item slide-label" style="opacity:0.5;">Impact by Year 5</div>
+    <h2 class="reveal-item hero-title" style="font-size:clamp(2.5rem,5vw,4rem);">Making Djibouti a food producer<br>for the first time in its history.</h2>
+    <div class="metric-row reveal-item" style="margin-top:60px;">
+      <div class="metric-card" style="background:rgba(255,255,255,0.12);">
+        <div class="num">45K</div>
+        <div class="unit">People Fed</div>
+      </div>
+      <div class="metric-card" style="background:rgba(255,255,255,0.12);">
+        <div class="num">300+</div>
+        <div class="unit">Jobs Created</div>
+      </div>
+      <div class="metric-card" style="background:rgba(255,255,255,0.12);">
+        <div class="num">80%</div>
+        <div class="unit">Malnutrition Reduction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 12: LESSONS LEARNED -->
+<section class="slide bg-black" data-slide="11">
+  <div class="slide-inner">
+    <div class="reveal-item slide-label">Slide 12 of 12</div>
+    <h2 class="reveal-item slide-title">Lessons Learned</h2>
+    <p class="reveal-item slide-subtitle" style="margin-bottom:12px;">Reflections from the full innovation journey: from a short story to a funded venture.</p>
+    <div class="lessons-grid">
+      <div class="lesson reveal-item">
+        <div class="lesson-num">01</div>
+        <p>The best business ideas often start as metaphors. A story about deer drawn to blueberries became a real framework for community stabilisation. <strong>Fiction is a legitimate ideation tool.</strong></p>
+      </div>
+      <div class="lesson reveal-item">
+        <div class="lesson-num">02</div>
+        <p>Constraints breed innovation. Djibouti's extreme conditions (no water, no soil, no grid) forced a solution that is more resilient and efficient than anything designed for easier environments.</p>
+      </div>
+      <div class="lesson reveal-item">
+        <div class="lesson-num">03</div>
+        <p>The "last mile" is where the real market is. Every vertical farm targets affluent cities. <strong>Nobody is designing for the 230,000 people who need it most.</strong> That's the opportunity.</p>
+      </div>
+      <div class="lesson reveal-item">
+        <div class="lesson-num">04</div>
+        <p>Unit economics matter even in social enterprise. At $146 per person per year, this is cheaper than food aid and creates permanent infrastructure instead of temporary relief.</p>
+      </div>
+      <div class="lesson reveal-item">
+        <div class="lesson-num">05</div>
+        <p>Technology is necessary but not sufficient. The GrowPod is hardware; the real innovation is the "magnet model": placing food at pastoral gathering points to catalyse organic community formation.</p>
+      </div>
+      <div class="lesson reveal-item">
+        <div class="lesson-num">06</div>
+        <p>Local ownership is non-negotiable. Pod Keepers hired from the community aren't just employees; they are the trust layer that determines whether the technology gets adopted or abandoned.</p>
+      </div>
+      <div class="lesson reveal-item">
+        <div class="lesson-num">07</div>
+        <p>An idea can travel from story to startup in a single sitting. The distance between imagination and implementation is shorter than we think; <strong>what slows us down is not capability, but the decision to begin.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ---- SLIDE NAV ----
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('slideNav');
+
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.classList.add('slide-nav-dot');
+  dot.addEventListener('click', () => slides[i].scrollIntoView({ behavior: 'smooth' }));
+  nav.appendChild(dot);
+});
+
+// ---- INTERSECTION OBSERVER ----
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
+
+// ---- ACTIVE SLIDE DOT ----
+const slideObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = parseInt(entry.target.dataset.slide);
+      document.querySelectorAll('.slide-nav-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === idx);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(slide => slideObserver.observe(slide));
+
+// ---- ANIMATE BARS ----
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar').forEach(bar => {
+        bar.style.height = bar.dataset.height;
+      });
+      entry.target.querySelectorAll('.ask-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.bar-chart, .ask-bars').forEach(el => barObserver.observe(el));
+
+// ---- KEYBOARD NAV ----
+let currentSlide = 0;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+    slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    currentSlide = Math.max(currentSlide - 1, 0);
+    slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// Sync currentSlide on scroll
+const syncObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      currentSlide = parseInt(entry.target.dataset.slide);
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(slide => syncObserver.observe(slide));
+</script>
+</body>
+</html>

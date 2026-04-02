@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AeroGrow Djibouti — Fresh Food Where Rain Never Falls</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep-blue: #0f2b3c;
+  --navy: #1a3a5c;
+  --ocean: #2563eb;
+  --green: #10b981;
+  --green-light: #d1fae5;
+  --amber: #f59e0b;
+  --amber-light: #fef3c7;
+  --sand: #faf7f2;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--gray-900);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- HERO ---- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--deep-blue);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1920&q=80') center/cover no-repeat;
+  opacity: 0.35;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15,43,60,0.92) 0%, rgba(26,58,92,0.7) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16,185,129,0.15);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #6ee7b7;
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, #10b981, #6ee7b7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.hero-cta {
+  display: inline-flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(16,185,129,0.3);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-2px);
+}
+
+/* ---- STATS BAR ---- */
+.stats-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 48px 24px;
+}
+
+.stats-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.stat-number span { color: var(--green); }
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+/* ---- SECTIONS ---- */
+section { padding: 100px 24px; }
+
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--gray-900);
+  margin-bottom: 20px;
+}
+
+.section-subtitle {
+  font-size: 1.15rem;
+  color: var(--gray-600);
+  max-width: 640px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ---- PROBLEM ---- */
+.problem { background: var(--gray-50); }
+
+.problem-grid {
+  max-width: 1100px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.problem-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid var(--gray-200);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+}
+
+.problem-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.problem-icon.red { background: #fef2f2; }
+.problem-icon.orange { background: var(--amber-light); }
+.problem-icon.blue { background: #eff6ff; }
+
+.problem-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--gray-900);
+}
+
+.problem-card p {
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+/* ---- SOLUTION ---- */
+.solution { background: var(--white); }
+
+.solution-layout {
+  max-width: 1100px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.solution-image {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+}
+
+.solution-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.solution-features {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.feature {
+  display: flex;
+  gap: 16px;
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.feature h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--gray-900);
+}
+
+.feature p {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+/* ---- HOW IT WORKS ---- */
+.how-it-works { background: var(--deep-blue); color: var(--white); }
+.how-it-works .section-title { color: var(--white); }
+.how-it-works .section-subtitle { color: rgba(255,255,255,0.6); }
+
+.steps-grid {
+  max-width: 1100px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.step-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 36px;
+  transition: background 0.2s ease;
+}
+
+.step-card:hover { background: rgba(255,255,255,0.1); }
+
+.step-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.step-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+}
+
+/* ---- IMPACT IMAGE BREAK ---- */
+.image-break {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.image-break img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-break-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,43,60,0.85), transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: 60px 40px;
+}
+
+.image-break-text {
+  max-width: 700px;
+  color: var(--white);
+}
+
+.image-break-text blockquote {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.image-break-text cite {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.6);
+  font-style: normal;
+}
+
+/* ---- IMPACT ---- */
+.impact { background: var(--white); }
+
+.impact-grid {
+  max-width: 1100px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.impact-card {
+  background: var(--gray-50);
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid var(--gray-200);
+}
+
+.impact-card .big-num {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.impact-card .big-num span { color: var(--green); }
+
+.impact-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--gray-900);
+}
+
+.impact-card p {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+/* ---- CTA ---- */
+.cta-section {
+  background: linear-gradient(135deg, var(--deep-blue) 0%, var(--navy) 100%);
+  padding: 100px 24px;
+  text-align: center;
+  color: var(--white);
+}
+
+.cta-section h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 500px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--gray-900);
+  color: rgba(255,255,255,0.5);
+  padding: 48px 24px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+footer a { color: var(--green); text-decoration: none; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .solution-layout { grid-template-columns: 1fr; gap: 32px; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content > * {
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+.hero-badge { animation-delay: 0.1s; }
+.hero h1 { animation-delay: 0.2s; }
+.hero p { animation-delay: 0.35s; }
+.hero-cta { animation-delay: 0.5s; }
+
+/* Scroll-triggered fade-in */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌍 Transforming Food Security in East Africa</div>
+    <h1>Fresh food where <span>rain never falls</span></h1>
+    <p>Solar-powered aeroponic micro-farms producing nutrient-dense food in the world's harshest climate. 95% less water. Zero arable land required.</p>
+    <div class="hero-cta">
+      <a href="#solution" class="btn btn-primary">See the GrowPod</a>
+      <a href="#impact" class="btn btn-secondary">View Impact Data</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-number">194<span>K</span></div>
+      <div class="stat-label">People facing food insecurity in Djibouti</div>
+    </div>
+    <div>
+      <div class="stat-number">95<span>%</span></div>
+      <div class="stat-label">Less water than conventional farming</div>
+    </div>
+    <div>
+      <div class="stat-number">$<span>39</span>K</div>
+      <div class="stat-label">Cost per GrowPod deployed</div>
+    </div>
+    <div>
+      <div class="stat-number">250<span>+</span></div>
+      <div class="stat-label">People fed per pod, permanently</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">The Challenge</div>
+    <h2 class="section-title reveal">A country where almost nothing grows</h2>
+    <p class="section-subtitle reveal">Djibouti imports 90% of its food. Less than 0.1% of land is cultivated. Pastoral communities are in crisis.</p>
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon red">🏜️</div>
+        <h3>Zero Arable Land</h3>
+        <p>Under 200mm annual rainfall, extreme soil salinity, and temperatures exceeding 45C make conventional agriculture impossible across the interior.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon orange">🚢</div>
+        <h3>Single-Port Dependency</h3>
+        <p>All food enters through Djibouti City's port. Rural communities at the end of degraded roads receive episodic deliveries, not sustained nutrition.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon blue">👨‍👩‍👧‍👦</div>
+        <h3>Communities in Collapse</h3>
+        <p>Recurring drought since 2008 has decimated livestock. Youth flee to urban slums. 44,000 people are in emergency food insecurity conditions right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="solution-layout">
+      <div class="solution-image reveal">
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80" alt="Aeroponic vertical farming system with green leafy plants growing in towers" loading="lazy">
+      </div>
+      <div>
+        <div class="section-label reveal">The Solution</div>
+        <h2 class="section-title reveal">The GrowPod</h2>
+        <p class="section-subtitle reveal" style="margin-bottom:32px;">A solar-powered, containerised aeroponic farm that turns any point on earth into productive farmland.</p>
+        <div class="solution-features">
+          <div class="feature reveal">
+            <div class="feature-icon">☀️</div>
+            <div>
+              <h4>Fully Solar-Powered</h4>
+              <p>5kW panel array with 20kWh battery storage. 36 hours of autonomy. No grid connection needed.</p>
+            </div>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-icon">💧</div>
+            <div>
+              <h4>95% Water Savings</h4>
+              <p>Closed-loop aeroponics uses just 12-15 litres/day. An atmospheric water generator supplements supply.</p>
+            </div>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-icon">🌡️</div>
+            <div>
+              <h4>Climate-Controlled</h4>
+              <p>Interior maintained at 24C even when it's 55C outside. Evaporative cooling powered by solar.</p>
+            </div>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-icon">📡</div>
+            <div>
+              <h4>Satellite-Connected</h4>
+              <p>IoT sensors stream live telemetry. Remote diagnostics. Iridium backup ensures zero blind spots.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <div class="section-label reveal">How It Works</div>
+    <h2 class="section-title reveal" style="color:var(--white);">Deploy. Grow. Anchor.</h2>
+    <p class="section-subtitle reveal" style="margin:0 auto;">Three steps from barren salt flat to thriving community food hub.</p>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number">01</div>
+        <h3>Deploy the Pod</h3>
+        <p>A modified shipping container arrives by truck or helicopter. Adjustable legs mean no foundation needed. Two locally trained Pod Keepers commission the system in under 48 hours.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">02</div>
+        <h3>Grow Year-Round</h3>
+        <p>352 plant sites produce moringa, leafy greens, tomatoes, peppers, and blueberries. 128 kg of fresh food every month, controlled by AI-assisted monitoring.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">03</div>
+        <h3>Anchor Communities</h3>
+        <p>Each pod becomes a nutritional magnet. Families gather. Markets form. Drone resupply keeps the system running. Life takes root where nothing grew before.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE BREAK -->
+<div class="image-break">
+  <img src="https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=1920&q=80" alt="Aerial view of arid East African landscape meeting the coastline" loading="lazy">
+  <div class="image-break-overlay">
+    <div class="image-break-text">
+      <blockquote>"In a country where nothing grows, everything is growing."</blockquote>
+      <cite>The AeroGrow Djibouti vision</cite>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">Impact</div>
+    <h2 class="section-title reveal">Numbers that matter</h2>
+    <p class="section-subtitle reveal">Projected impact across our five-year deployment plan.</p>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="big-num">45<span>K</span></div>
+        <h4>People with Improved Nutrition by Year 5</h4>
+        <p>From 10 pods serving 2,500 in Year 1 to 150 pods reaching 45,000 across all five rural regions.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="big-num">$<span>146</span></div>
+        <h4>Annual Cost Per Beneficiary</h4>
+        <p>Dramatically lower than episodic food aid. Permanent infrastructure, not temporary relief.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="big-num">80<span>%</span></div>
+        <h4>Malnutrition Reduction Target</h4>
+        <p>In served communities by Year 5, verified through partnership with WFP nutrition monitoring.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="big-num">300<span>+</span></div>
+        <h4>Permanent Jobs Created</h4>
+        <p>Pod Keepers, logistics coordinators, agronomists, data operators. Local employment in regions with none.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Every pod is a magnet for life.</h2>
+  <p>Join us in making Djibouti a food producer for the first time in its history.</p>
+  <a href="pitch.html" class="btn btn-primary" style="font-size:1.1rem;padding:18px 40px;">View the Investor Pitch →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>AeroGrow Djibouti S.A. &copy; 2026. A social enterprise co-founded with the Djibouti Ministry of Agriculture.</p>
+  <p style="margin-top:8px;">Built with purpose. Powered by the sun. <a href="pitch.html">Investor Deck</a></p>
+</footer>
+
+<script>
+// Scroll-reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
